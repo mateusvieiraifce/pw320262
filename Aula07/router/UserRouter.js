@@ -11,6 +11,11 @@ router.post('/users', (req, res) => {
    }
 );
 
+router.post('/users/findByName', (req, res) => {
+    return userController.findByName(req,res)
+   }
+);
+
 router.delete("/users/:id",(req,res)=>{
    return userController.delete(req,res); 
 })

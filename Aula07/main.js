@@ -15,7 +15,12 @@ const produtoController = require("./controller/ProdutoController.js")
 const SECRET ="MALHADAO"
 
 app.use(express.json());
-app.options(/.*/, cors());
+app.use(cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'ngrok-skip-browser-warning']
+}));
+
 app.use(express.urlencoded({ extended: true }));
 
 function verificaToken(req, res, next){
@@ -103,7 +108,7 @@ app.post("/api/v1/users/first",(req,res)=>{
   return userController.create(req,res);
 }) 
 
-app.use("/api/v1", verificaToken, require("./router/UserRouter.js"));
+/*app.use("/api/v1", verificaToken, require("./router/UserRouter.js"));
 app.use("/api/v1", verificaToken, require("./router/ClientRouter.js"));
 app.use("/api/v1", verificaToken, require("./router/ProdutoRouter.js"));
 app.use("/api/v1", verificaToken, require("./router/TiposProdutosRouter.js"));
@@ -111,7 +116,16 @@ app.use("/api/v1", verificaToken, require("./router/ServicoRouter.js"));
 app.use("/api/v1", verificaToken, require("./router/GarantiaRouter.js"));
 app.use("/api/v1", verificaToken, require("./router/ClientRouter.js"));
 app.use("/api/v1", verificaToken, require("./router/FornecedorRouter.js"));
+*/
 
+app.use("/api/v1", require("./router/UserRouter.js"));
+app.use("/api/v1", require("./router/ClientRouter.js"));
+app.use("/api/v1", verificaToken, require("./router/ProdutoRouter.js"));
+app.use("/api/v1", verificaToken, require("./router/TiposProdutosRouter.js"));
+app.use("/api/v1", verificaToken, require("./router/ServicoRouter.js"));
+app.use("/api/v1", verificaToken, require("./router/GarantiaRouter.js"));
+app.use("/api/v1", verificaToken, require("./router/ClientRouter.js"));
+app.use("/api/v1", verificaToken, require("./router/FornecedorRouter.js"));
 
 app.listen(port, () => {
     sequelize.authenticate().then(

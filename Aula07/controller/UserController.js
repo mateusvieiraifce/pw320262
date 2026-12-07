@@ -3,6 +3,42 @@ const bycrit = require("bcryptjs")
 const jwt = require('jsonwebtoken')
 const SECRET ="MALHADAO"
 
+exports.findByName = async (req, res) => {
+    
+    let page = 1
+
+    let limit = 5
+
+    if (req.query.page) {
+        page = parseInt(req.query.page);//Math.max( || 1, 1);
+    }
+    if (req.query.limit) {
+        limit = parseInt(req.query.limit)
+    }
+    var nome = req.body.params.nome || '';
+
+    const offset = (page - 1) * limit;
+
+    User.findAndCountAll({ limit, offset, 
+        where: { nome: { [require('sequelize').Op.like]: `%${nome}%` } } }).then(({ count, rows }) => {
+        return res.status(200).json({
+            users: rows,
+            pagination: {
+                page,
+                limit,
+                total: count,
+                totalPages: Math.ceil(count / limit)
+            }
+        });
+    }).catch((e) => {
+        const ret = {
+            msg: "Erro no banco de dados",
+            exp: e,
+        }
+        return res.status(500).json(ret);
+    })
+}
+
 exports.findAll = async (req, res) => {
 
     let page = 1

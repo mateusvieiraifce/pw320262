@@ -94,7 +94,7 @@ exports.findById = async (req, res) => {
 
 exports.delete = async (req, res) => {
     const { id } = req.params;
-
+    console.log(id)
     User.findByPk(id).then((user) => {
         if (!user) {
             return res.status(404).json({ msg: "Usuario não encontrado" });
@@ -123,6 +123,8 @@ exports.delete = async (req, res) => {
 }
 
 exports.create = async (req, res) => {
+
+    console.log(req.body);
     if (!req.body) {
         return res.status(400).json({ error: 'Body is required' });
     }

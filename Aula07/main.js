@@ -120,12 +120,12 @@ app.use("/api/v1", verificaToken, require("./router/FornecedorRouter.js"));
 
 app.use("/api/v1", require("./router/UserRouter.js"));
 app.use("/api/v1", require("./router/ClientRouter.js"));
-app.use("/api/v1", verificaToken, require("./router/ProdutoRouter.js"));
-app.use("/api/v1", verificaToken, require("./router/TiposProdutosRouter.js"));
-app.use("/api/v1", verificaToken, require("./router/ServicoRouter.js"));
-app.use("/api/v1", verificaToken, require("./router/GarantiaRouter.js"));
-app.use("/api/v1", verificaToken, require("./router/ClientRouter.js"));
-app.use("/api/v1", verificaToken, require("./router/FornecedorRouter.js"));
+app.use("/api/v1",  require("./router/ProdutoRouter.js"));
+app.use("/api/v1",  require("./router/TiposProdutosRouter.js"));
+app.use("/api/v1",  require("./router/ServicoRouter.js"));
+app.use("/api/v1",  require("./router/GarantiaRouter.js"));
+app.use("/api/v1",  require("./router/ClientRouter.js"));
+app.use("/api/v1",  require("./router/FornecedorRouter.js"));
 
 app.listen(port, () => {
     sequelize.authenticate().then(
